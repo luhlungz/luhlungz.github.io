@@ -1,35 +1,19 @@
-# Lungani Zondi — Microsoft Cloud & IT Support Portfolio
+# Lungani Zondi — IT Service & Support Engineer
 
-This is a static GitHub Pages portfolio website for Lungani Zondi.
+Live portfolio: https://luhlungz.github.io
 
-## Live URL After Deployment
-`https://luhlungz.github.io`
+Professional experience in UK and South African managed services, including Microsoft 365 administration, Entra identity, endpoint engineering, security operations and service automation.
 
-## Main Focus
-- Microsoft 365 administration
-- Entra ID and identity support
-- Intune endpoint management
-- Azure infrastructure basics
-- SonicWall firewall and VPN support
-- PowerShell admin scripting
-- MSP support documentation
+## Site structure
+- `index.html`: experience, selected production work, labs, skills and credentials
+- `case-studies.html`: eight anonymised production case studies
+- `cv.html`: current printable CV (browser print / save as PDF)
+- `projects/`: independent lab and technical documentation pages
+- `evidence.html`: existing lab screenshot gallery
+- `assets/`: stylesheet, JavaScript and existing evidence
 
 ## Deployment
-See `README_DEPLOY.md` for the step-by-step upload guide.
+GitHub Pages serves the static site from main. No API keys or backend are required.
 
-
-## Lab screenshots included
-
-This version includes actual lab screenshots in:
-
-- `assets/evidence/azure/` (15 screenshots)
-- `assets/evidence/intune/` (19 screenshots)
-- `assets/evidence/defender-security/` (5 screenshots)
-- `assets/evidence/scripts-kql/` (6 screenshots)
-
-The evidence is shown publicly on `evidence.html` and inside the project pages.
-
-## Contact
-
-Phone: +27 83 594 3992
-Email: lungzzondi22@gmail.com
+## Content governance
+Production work is described without customer names, credentials, proprietary code or invented results. Review existing evidence images and public historical files for sensitive details before sharing. The older PDF CV is superseded by cv.html.
