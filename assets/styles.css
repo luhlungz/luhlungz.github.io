@@ -188,3 +188,22 @@ ul.clean { margin: 12px 0 0; padding-left: 18px; color: var(--muted); }
   flex-wrap: wrap;
   margin: 16px 0 4px;
 }
+
+/* Professional portfolio refresh */
+:root { --max: 1200px; }
+.hero-name { color: var(--muted); font-size: .88rem; letter-spacing: .17em; font-weight: 800; margin: 24px 0 0; }
+.hero h1 { font-size: clamp(2.7rem, 6.4vw, 5rem); line-height: 1.03; letter-spacing: -.065em; }
+.page-hero h1 { font-size: clamp(2.5rem, 6vw, 4.6rem); line-height: 1.05; }
+.section { scroll-margin-top: 80px; }
+.production-grid .project-top { min-height: 80px; align-items: center; justify-content: space-between; gap: 8px; }
+.project-number { font-size: 1.45rem; font-weight: 800; color: var(--muted); opacity: .65; }
+.credential h3 { margin-top: 8px; }
+.card, .timeline-card, .project-card { box-shadow: 0 12px 35px rgba(0,0,0,.15); }
+.article { scroll-margin-top: 88px; }
+:focus-visible { outline: 3px solid var(--accent-2); outline-offset: 4px; }
+button.button { cursor: pointer; font: inherit; font-weight: 750; }
+.cv-sheet h2 { margin-top: 0; }
+.cv-sheet h3 { border-bottom: 1px solid var(--line); padding-bottom: 4px; }
+@media (max-width: 1020px) { .nav-links { gap: 10px; font-size: .87rem; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .button { transition: none; } }
+@media print { @page { size: A4; margin: 12mm; } body { background: white !important; color: black !important; font: 10pt/1.25 Arial, sans-serif; } .nav,.footer,.page-hero,.skip-link { display:none !important; } .section { padding:0; } .cv-sheet { width:100%; margin:0; padding:0; border:0; box-shadow:none; background:white; color:black; } .cv-sheet h2 { font-size:21pt; color:black; } .cv-sheet h3 { font-size:11pt; margin:9pt 0 3pt; color:black; border-color:#bbb; break-after:avoid; } .cv-sheet p,.cv-sheet li,.cv-sheet strong,.cv-sheet a { color:black; } .cv-sheet p { margin:3pt 0; } .cv-sheet ul { margin:3pt 0; padding-left:16pt; } .cv-sheet li { margin:2pt 0; } }
