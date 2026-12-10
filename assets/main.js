@@ -27,22 +27,30 @@ if (menuButton && navLinks) {
   });
 }
 
-const spotlight = document.querySelector('.spotlight');
-const tiltEnabled = matchMedia('(prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine)');
-if (spotlight) {
-  spotlight.addEventListener('pointermove', (event) => {
-    if (!tiltEnabled.matches || event.pointerType === 'touch') return;
-    const bounds = spotlight.getBoundingClientRect();
-    const x = (event.clientX - bounds.left) / bounds.width - 0.5;
-    const y = (event.clientY - bounds.top) / bounds.height - 0.5;
-    spotlight.style.setProperty('--tilt-x', (x * 26) + 'deg');
-    spotlight.style.setProperty('--tilt-y', (-y * 26) + 'deg');
+// Enhance the static, readable sequence with user-controlled stages.
+document.querySelectorAll('.system-map').forEach(map => {
+  const stages = [...map.querySelectorAll('.map-stages > li')];
+  const caption = document.createElement('p');
+  caption.className = 'map-caption';
+  caption.setAttribute('aria-live', 'polite');
+  const buttons = stages.map((stage, index) => {
+    const face = stage.querySelector('.stage-face');
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = face.className;
+    button.append(...face.childNodes);
+    face.replaceWith(button);
+    button.addEventListener('click', () => select(index));
+    return button;
   });
-  spotlight.addEventListener('pointerleave', () => {
-    spotlight.style.removeProperty('--tilt-x');
-    spotlight.style.removeProperty('--tilt-y');
-  });
-}
+  function select(index) {
+    buttons.forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
+    caption.textContent = stages[index].querySelector('.stage-note').textContent;
+  }
+  map.append(caption);
+  map.classList.add('interactive');
+  select(0);
+});
 
 if (navLinks && 'IntersectionObserver' in window) {
   const links = new Map([...navLinks.querySelectorAll('a[href^="#"]')].map(link => [link.hash.slice(1), link]));
