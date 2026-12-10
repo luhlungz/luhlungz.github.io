@@ -11,7 +11,12 @@
   <main>
     <section class="page-hero"><div class="container"><div class="breadcrumb"><a href="../index.html">Home</a> / Projects</div><h1>Hybrid Identity Lab</h1><p class="lead">Active Directory, Entra Connect, Hybrid Microsoft Entra Join, Intune enrollment, Conditional Access, MFA and Defender onboarding.</p></div></section>
     <section class="section"><div class="container article">
-      <div class="diagram"><img src="../assets/hybrid-identity.svg" alt="Hybrid identity lab architecture diagram"></div>
+      <figure class="system-map"><figcaption>Password hash synchronisation</figcaption>
+<ol class="map-stages">
+  <li><div class="stage-face"><span class="chip" aria-hidden="true"><i></i><i></i><b>AD</b></span><span>Active Directory</span></div><p class="stage-note">Selected user identities originate in the on-premises Active Directory lab.</p></li>
+  <li><div class="stage-face"><span class="chip" aria-hidden="true"><i></i><i></i><b>SYNC</b></span><span>Entra Connect</span></div><p class="stage-note">The sync server applies OU filtering and synchronises password hash data.</p></li>
+  <li><div class="stage-face"><span class="chip" aria-hidden="true"><i></i><i></i><b>ID</b></span><span>Microsoft Entra ID</span></div><p class="stage-note">The synchronised identity is available for cloud authentication.</p></li>
+</ol></figure><details class="architecture-detail"><summary>View full architecture diagram</summary><div class="diagram"><img src="../assets/hybrid-identity.svg" alt="Hybrid identity lab architecture diagram"></div></details>
       <h2>Project overview</h2>
       <p>This lab was built to understand how on-premises Active Directory connects with Microsoft Entra ID and how Windows devices move from domain join into hybrid Microsoft Entra Join and Intune management.</p>
       <div class="callout"><strong>Portfolio value:</strong> This project proves practical identity, endpoint and Microsoft cloud administration understanding beyond normal helpdesk exposure.</div>
