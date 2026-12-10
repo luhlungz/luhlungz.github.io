@@ -302,16 +302,16 @@ button.button { cursor: pointer; font: inherit; font-weight: 750; }
     .button:hover { transform: none; }
   }
 
-  :root { color-scheme: dark; --display: Impact, Haettenschweiler, "Arial Narrow", "Helvetica Neue", sans-serif; }
-  .brand, .nav-links { font-weight: 720; }
+  :root { color-scheme: dark; --display: system-ui, -apple-system, "Segoe UI", sans-serif; }
+  .brand, .nav-links { font-weight: 600; }
   .hero { padding-block: clamp(2.2rem,5vw,5rem); background: linear-gradient(108deg,#141515 55%,#191b19); }
   .wordmark { border-left: clamp(5px,.5vw,9px) solid #98a654; padding-left: clamp(16px,1.8vw,30px); }
-  .wordmark h1 { margin: 0; color: #e7e6df; text-transform: uppercase; font-family: var(--display); font-size: clamp(3.1rem,8.25vw,8rem); font-weight: 950; letter-spacing: -.06em; line-height: .87; }
+  .wordmark h1 { margin: 0; color: #e7e6df; font-family: var(--display); font-size: clamp(2.8rem,5.15vw,5rem); font-weight: 550; letter-spacing: normal; line-height: 1.12; }
   .wordmark p, .work-index h2 { margin: 1rem 0 0; font: 700 .97rem/1.45 var(--mono); letter-spacing: .12em; text-transform: uppercase; }
   .work-index { border-left: 1px solid var(--line); padding-left: clamp(20px,3vw,52px); }
   .work-index h2 { margin: 0 0 .9rem; }
   .work-index ol { margin: 0; padding: 0; list-style: none; border-top: 1px solid #747a6f; }
-  .work-index a { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: clamp(12px,1.8vw,26px); padding: 1.05rem 0; border-bottom: 1px solid var(--line); text-transform: uppercase; font: 760 clamp(1.05rem,1.55vw,1.5rem)/1.22 var(--display); letter-spacing: .025em; }
+  .work-index a { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: clamp(12px,1.8vw,26px); padding: 1.05rem 0; border-bottom: 1px solid var(--line); font: 520 clamp(1rem,1.4vw,1.2rem)/1.4 var(--display); letter-spacing: normal; }
   .work-index a span { font-family: var(--mono); color: var(--accent); }
   .work-index a::after { content: ''; width: .5rem; height: .5rem; border: solid currentColor; border-width: 1px 1px 0 0; transform: rotate(45deg); }
   .work-index a:hover, .work-index a:focus-visible { color: var(--accent); }
@@ -346,7 +346,7 @@ button.button { cursor: pointer; font: inherit; font-weight: 750; }
     .chip { width: 40px; height: 40px; }
     .map-stages li + li::before { top: 36px; }
     .feature-map { padding: 13px; }
-    .wordmark h1 { font-size: clamp(3.2rem,16vw,4.3rem); }
+    .wordmark h1 { font-size: clamp(2.35rem,9vw,3.2rem); }
   }
   @media (prefers-reduced-motion: no-preference) {
     .chip b { transition: transform .32s ease, background-color .2s ease; }
@@ -354,3 +354,26 @@ button.button { cursor: pointer; font: inherit; font-weight: 750; }
   }
 }
 @media print { .module-art, .chip, .map-caption { display: none; } .stage-note { display: block !important; } }
+
+@media screen {
+  .wordmark { border-left-width: 3px; }
+  .hero .work-index { margin-top: clamp(24px,4vw,48px); border: 0; padding: 0; }
+  .hero .work-index ol { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 24px; }
+  .access-scene { margin: 0; padding: clamp(15px,2vw,26px); border: 1px solid #434b41; border-radius: 5px; overflow: hidden;
+    background: radial-gradient(ellipse at 50% 53%,#273029 0,transparent 67%), #1b201d; }
+  .access-scene figcaption { display: grid; gap: 3px; }
+  .access-scene figcaption span, .session-line { font: .82rem/1.5 var(--mono); letter-spacing: .02em; color: #c0cbb4; }
+  .access-scene figcaption strong { font: 550 clamp(1.15rem,2vw,1.55rem)/1.35 var(--display); }
+  .access-view { width: 100%; height: clamp(190px,18vw,265px); display: block; background-image: radial-gradient(#495047 .7px,transparent .9px); background-size: 15px 15px; }
+  .session-line, .scene-controls { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .session-line { border-top: 1px solid #414b3e; padding-top: 10px; }
+  .session-state { color: #c8d69f; }
+  .scene-controls { margin-top: 8px; }
+  .scene-controls[hidden] { display: none; }
+  .scene-controls button { background: #252d26; border: 1px solid #626e5a; color: #e4e9df; padding: 8px 11px; border-radius: 3px; font: 500 .86rem/1.4 system-ui,sans-serif; cursor: pointer; }
+  .scene-controls input { flex: 1; min-width: 30px; width: 30%; accent-color: #adbf7d; }
+  @media (max-width: 840px) {
+    .hero .work-index ol { display: block; }
+    .access-view { height: 205px; }
+  }
+}
