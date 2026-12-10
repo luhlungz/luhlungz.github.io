@@ -11,7 +11,12 @@
   <main>
     <section class="page-hero"><div class="container"><div class="breadcrumb"><a href="../index.html">Home</a> / Projects</div><h1>SonicWall Firewall & VPN Lab</h1><p class="lead">Firewall, NAT, SSL VPN/NetExtender access, user group access, logs and connectivity troubleshooting.</p></div></section>
     <section class="section"><div class="container article">
-      <div class="diagram"><img src="../assets/sonicwall-firewall.svg" alt="SonicWall firewall and VPN lab architecture diagram"></div>
+      <figure class="system-map"><figcaption>Outbound network path</figcaption>
+<ol class="map-stages">
+  <li><div class="stage-face"><span class="chip" aria-hidden="true"><i></i><i></i><b>X0</b></span><span>Private LAN</span></div><p class="stage-note">Lab clients reach the gateway through its private LAN interface.</p></li>
+  <li><div class="stage-face"><span class="chip" aria-hidden="true"><i></i><i></i><b>FW</b></span><span>SonicWall NSv</span></div><p class="stage-note">The virtual firewall applies its inter-zone access rules.</p></li>
+  <li><div class="stage-face"><span class="chip" aria-hidden="true"><i></i><i></i><b>X1</b></span><span>External WAN</span></div><p class="stage-note">Permitted outbound traffic leaves through the external interface.</p></li>
+</ol></figure><details class="architecture-detail"><summary>View full architecture diagram</summary><div class="diagram"><img src="../assets/sonicwall-firewall.svg" alt="SonicWall firewall and VPN lab architecture diagram"></div></details>
       <h2>Project overview</h2>
       <p>I built a virtual SonicWall NSv perimeter gateway as part of my Windows Server infrastructure lab. I configured WAN and LAN interfaces, integrated Active Directory via LDAP, tested firewall rules and DNS resolution, and investigated network connectivity. VPN and NetExtender troubleshooting are related support experience, distinct from the verified lab configuration.</p>
       <div class="callout"><strong>Portfolio value:</strong> This project connects my real VPN support exposure with a structured firewall/security lab that is relevant for MSP, systems support, cloud support and network support roles.</div>
